@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hero Siege 第 11 季更新對照站 · Season 11 Patch Notes</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-top">
+        <div>
+          <div class="eyebrow">Hero Siege · Season 11 Bilingual Patch Tracker</div>
+          <h1>Hero Siege 第 11 季更新對照站</h1>
+          <div class="header-meta">
+            <span class="meta-pill">🗓️ 預計上線：January 2027（尚未定案）</span>
+            <span class="meta-pill">🔄 最後同步：<strong id="syncTime">載入中...</strong></span>
+            <span class="meta-pill">📚 現行基準：<a href="https://herosiegedata.com" target="_blank" rel="noopener">herosiegedata.com</a>（S10 · <span id="refUpdated">2026-11-22</span>）</span>
+            <span class="meta-pill" id="totalChangesBadge">...</span>
+            <span class="meta-pill" id="matchedStatsBadge">...</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="btn" id="changelogBtn" type="button">📜 更新紀錄</button>
+          <a class="btn" id="sheetLink" href="#" target="_blank" rel="noopener">📄 官方試算表 ↗</a>
+          <a class="btn" href="https://herosiegedata.com" target="_blank" rel="noopener">🛡️ 中文資料站 ↗</a>
+        </div>
+      </div>
+
+      <div class="stats-strip" id="statsStrip"></div>
+    </div>
+  </header>
+
+  <div class="controls-bar">
+    <div class="wrap">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" type="search" placeholder="輸入中英文關鍵字搜尋（按 / 快速輸入）：薩滿、Shaman、召喚、衝擊波、525%、冷卻..." autocomplete="off">
+          <button id="clearSearch" class="clear-btn" type="button" title="清除搜尋">✕</button>
+        </div>
+
+        <div class="toggles">
+          <div class="seg-group" id="langGroup" title="語言顯示模式">
+            <button type="button" class="active" data-lang="both">中英對照</button>
+            <button type="button" data-lang="zh">僅中文</button>
+            <button type="button" data-lang="en">僅英文</button>
+          </div>
+          <label class="chk-pill" title="只顯示有對應到現行 S10 裝備、遺物或技能圖示與數值的項目">
+            <input type="checkbox" id="onlyRefChk">
+            <span>只看有 S10 對照</span>
+          </label>
+          <label class="chk-pill" title="一次展開所有卡片的 S10 vs S11 比對面板">
+            <input type="checkbox" id="expandAllChk">
+            <span>展開全部比對</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="tabs-row" id="sheetTabs"></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="hero-bar-wrap" id="heroBarWrap">
+      <div class="hero-bar-head">
+        <span>⚔️ 24 職業快速篩選（綠字＝強化數、紅字＝削弱數）</span>
+      </div>
+      <div class="hero-grid" id="heroGrid"></div>
+    </div>
+
+    <div class="results-meta">
+      <div id="resultCount">載入資料中...</div>
+      <div class="active-filters" id="activeFilters"></div>
+    </div>
+
+    <div id="resultsContainer" class="lang-both">
+      <div class="empty-state">正在載入第 11 季更新與現行版本對照資料...</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <strong>資料來源與致謝</strong>：更新內容取自 Panic Art Studios 官方
+        <a href="https://docs.google.com/spreadsheets/d/1TJ8iGKglLz7b3B3brIenk8SifjBE6SAXhGdPjM2_Xso/edit?gid=0#gid=0" target="_blank" rel="noopener">Hero Siege Season 11 Patch Notes 試算表</a>；
+      </p>
+      <p>
+        遊戲內繁體中文譯名、物品／職業／技能圖示與現行第 10 季數值對照參考自
+        <a href="https://herosiegedata.com" target="_blank" rel="noopener">Hero Siege 中文資料站（herosiegedata.com，KCgaming）</a>
+        及 Hero Siege Wiki（CC BY-SA 4.0），僅供個人查閱與更新追蹤使用。
+      </p>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="changelogModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>📜 更新同步紀錄（Changelog）</h2>
+        <button class="btn" id="closeModal" type="button">✕ 關閉</button>
+      </div>
+      <div id="changelogBody"></div>
+    </div>
+  </div>
+
+  <button id="toTop" type="button">↑ 頂部</button>
+  <script src="./app.js"></script>
+</body>
+</html>
